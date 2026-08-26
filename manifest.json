@@ -1,0 +1,19 @@
+{
+  "name": "Flowwave",
+  "short_name": "Flowwave",
+  "description": "Independent player for Punjabi, Haryanvi, and Hindi official audio. Unofficial — not affiliated with Google.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1016",
+  "theme_color": "#0b1016",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

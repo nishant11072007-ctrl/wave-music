@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b1016">
+  <meta name="description" content="Flowwave — Punjabi, Haryanvi, and Hindi official audio player. Unofficial app, not affiliated with Google.">
+  <title>Flowwave</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css?v=fw4">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to library</a>
+  <div class="app" id="app">
+    <aside class="sidebar" aria-label="Primary">
+      <div class="brand">
+        <img class="brand-mark" src="assets/icon.svg" alt="">
+        <div>
+          <strong>Flowwave</strong>
+          <span>Music</span>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <button class="nav-btn is-active" data-nav="home" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+          Home
+        </button>
+        <button class="nav-btn" data-nav="search" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          Search
+        </button>
+        <button class="nav-btn" data-nav="library" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v16H5zM10.5 7H21v3H10.5zM10.5 13H18v3h-7.5z"/></svg>
+          Library
+        </button>
+        <button class="nav-btn" data-nav="queue" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16M18 10v8M15 15l3 3 3-3"/></svg>
+          Queue
+        </button>
+      </nav>
+      <div class="side-foot">
+        <label class="live-switch">
+          <input id="live-toggle" type="checkbox">
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span>
+            <b>Network</b>
+            <small id="live-status">Onboard mix</small>
+          </span>
+        </label>
+        <p class="disclaimer">Unofficial player. Music plays through the official embed.</p>
+      </div>
+    </aside>
+
+    <div class="stage">
+      <header class="topbar">
+        <div class="brand mobile-only">
+          <img class="brand-mark" src="assets/icon.svg" alt="">
+          <strong>Flowwave</strong>
+        </div>
+        <h1 id="view-title">Home</h1>
+        <form id="top-search" class="search-bar compact-search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="top-search-input" type="search" placeholder="What do you want to hear?" autocomplete="off" enterkeyhint="search">
+        </form>
+        <label class="live-switch mobile-only compact">
+          <input id="live-toggle-mobile" type="checkbox">
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span>Live</span>
+        </label>
+      </header>
+
+      <main id="main" class="main">
+        <section id="view-home" class="view is-active" data-view="home" aria-label="Home"></section>
+        <section id="view-search" class="view" data-view="search" hidden aria-label="Search">
+          <form id="search-form" class="search-bar" role="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+            <input id="search-input" type="search" placeholder="Song, artist, or album" autocomplete="off" enterkeyhint="search">
+            <button type="submit">Find</button>
+          </form>
+          <p id="search-hint" class="hint">Search a title or artist. Music keeps playing.</p>
+          <div id="genre-chips" class="chips" aria-label="Genres"></div>
+          <div id="search-results" class="stack"></div>
+        </section>
+        <section id="view-library" class="view" data-view="library" hidden aria-label="Library"></section>
+        <section id="view-queue" class="view" data-view="queue" hidden aria-label="Queue"></section>
+      </main>
+    </div>
+
+    <footer class="player" aria-label="Now playing">
+      <div id="yt-stage" class="yt-stage" title="Official player">
+        <div id="yt-host"></div>
+      </div>
+      <button id="np-open" class="now" type="button">
+        <img id="np-art" alt="">
+        <span>
+          <b id="np-title">Tap a song to play</b>
+          <small id="np-artist">Flowwave</small>
+        </span>
+      </button>
+      <div class="transport">
+        <button id="btn-shuffle" class="ghost" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle">
+          <svg viewBox="0 0 24 24"><path d="M4 7h3l2 3M17 7h3v0M17 17h3M4 17h3l8-10h3"/><path d="m18 5 3 2-3 2M18 15l3 2-3 2"/></svg>
+        </button>
+        <button id="btn-prev" class="ghost" type="button" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><path d="M6 5v14M18 5 9 12l9 7z"/></svg>
+        </button>
+        <button id="btn-play" class="play" type="button" aria-label="Play">
+          <svg id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <button id="btn-next" class="ghost" type="button" aria-label="Next">
+          <svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg>
+        </button>
+        <button id="btn-repeat" class="ghost" type="button" aria-label="Repeat" aria-pressed="false" title="Repeat">
+          <svg viewBox="0 0 24 24"><path d="M17 3h4v4M7 7H4v10h12l3 3v-6"/><path d="M21 7A8 8 0 0 0 8 5"/></svg>
+        </button>
+      </div>
+      <div class="seek">
+        <span id="time-cur">0:00</span>
+        <input id="seek" type="range" min="0" max="0" value="0" step="1" aria-label="Seek">
+        <span id="time-dur">0:00</span>
+      </div>
+      <div class="extra">
+        <button id="btn-like" class="ghost" type="button" aria-label="Like" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.6 5 6.5 5 8.4 5 10 6.2 12 8.2 14 6.2 15.6 5 17.5 5 20.4 5 22.2 7.6 21 10.8 19 15.6 12 20 12 20z"/></svg>
+        </button>
+        <label class="vol">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 4V6L7 10H4zM16 9a4 4 0 0 1 0 6"/></svg>
+          <input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume">
+        </label>
+      </div>
+    </footer>
+
+    <nav class="tabbar" aria-label="Mobile">
+      <button class="nav-btn is-active" data-nav="home" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>
+        Home
+      </button>
+      <button class="nav-btn" data-nav="search" type="button">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        Search
+      </button>
+      <button class="nav-btn" data-nav="library" type="button">
+        <svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM10.5 7H21v3H10.5zM10.5 13H18v3h-7.5z"/></svg>
+        Library
+      </button>
+      <button class="nav-btn" data-nav="queue" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h16M18 10v8"/></svg>
+        Queue
+      </button>
+    </nav>
+  </div>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-card">
+      <button id="sheet-close" class="ghost sheet-close" type="button" aria-label="Close now playing">Close</button>
+      <div id="sheet-yt" class="sheet-yt"></div>
+      <img id="sheet-art" alt="">
+      <h2 id="sheet-title">Tap a song to play</h2>
+      <p id="sheet-artist">Flowwave</p>
+      <div class="seek">
+        <span id="sheet-cur">0:00</span>
+        <input id="sheet-seek" type="range" min="0" max="0" value="0" step="1" aria-label="Seek">
+        <span id="sheet-dur">0:00</span>
+      </div>
+      <div class="transport large">
+        <button id="sheet-prev" class="ghost" type="button" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><path d="M6 5v14M18 5 9 12l9 7z"/></svg>
+        </button>
+        <button id="sheet-play" class="play" type="button" aria-label="Play">
+          <svg class="sheet-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="sheet-pause-icon" viewBox="0 0 24 24" hidden><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <button id="sheet-next" class="ghost" type="button" aria-label="Next">
+          <svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg>
+        </button>
+      </div>
+      <button id="sheet-like" class="ghost like-wide" type="button">Save to likes</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <script src="assets/catalog.js?v=fw4"></script>
+  <script src="assets/app.js?v=fw4"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Flowwave">
+  <defs>
+    <linearGradient id="fw" x1="40" y1="40" x2="480" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#13202b"/>
+      <stop offset="1" stop-color="#0b1016"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="118" fill="url(#fw)"/>
+  <path d="M86 318c46-88 78-88 118 0s78 88 118 0 72-88 104 12" fill="none" stroke="#7dd3c0" stroke-width="26" stroke-linecap="round"/>
+  <path d="M86 278c46-88 78-88 118 0s78 88 118 0 72-88 104 12" fill="none" stroke="#e8b86d" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="392" cy="168" r="22" fill="#e8b86d"/>
+</svg>

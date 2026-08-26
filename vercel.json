@@ -1,0 +1,13 @@
+{
+  "headers": [
+    {
+      "source": "/flowwave.zip",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"flowwave.zip\""
+        }
+      ]
+    }
+  ]
+}

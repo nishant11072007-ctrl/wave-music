@@ -238,6 +238,14 @@ svg {
   line-height: 1.5;
 }
 
+.download-app {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .stage {
   grid-area: stage;
   min-width: 0;
